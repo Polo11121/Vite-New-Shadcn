@@ -1,3 +1,18 @@
-import { ComponentExample } from "@/components/component-example";
+import { Button } from "./components/ui/button";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { CheckCircle2Icon } from "lucide-react";
 
-export const App = () => <ComponentExample />;
+export const App = () => (
+  <>
+    <Button>test</Button>
+    <Button variant="outline">test</Button>
+    <Alert className="max-w-md">
+      <CheckCircle2Icon />
+      <AlertTitle>Account updated successfully</AlertTitle>
+      <AlertDescription>
+        Your profile information has been saved. Changes will be reflected
+        immediately.
+      </AlertDescription>
+    </Alert>
+  </>
+);
