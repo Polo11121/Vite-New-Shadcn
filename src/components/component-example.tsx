@@ -60,42 +60,71 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  PlusIcon,
+  PlusSignIcon,
   BluetoothIcon,
-  MoreVerticalIcon,
+  MoreVerticalCircle01Icon,
   FileIcon,
   FolderIcon,
   FolderOpenIcon,
-  FileCodeIcon,
-  MoreHorizontalIcon,
-  FolderSearchIcon,
-  SaveIcon,
+  CodeIcon,
+  MoreHorizontalCircle01Icon,
+  SearchIcon,
+  FloppyDiskIcon,
   DownloadIcon,
   EyeIcon,
   LayoutIcon,
-  PaletteIcon,
+  PaintBoardIcon,
   SunIcon,
   MoonIcon,
-  MonitorIcon,
+  ComputerIcon,
   UserIcon,
   CreditCardIcon,
   SettingsIcon,
   KeyboardIcon,
-  LanguagesIcon,
-  BellIcon,
+  LanguageCircleIcon,
+  NotificationIcon,
   MailIcon,
   ShieldIcon,
   HelpCircleIcon,
-  FileTextIcon,
-  LogOutIcon,
-} from "lucide-react";
+  File01Icon,
+  LogoutIcon,
+} from "@hugeicons/core-free-icons";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 export function ComponentExample() {
   return (
     <ExampleWrapper>
       <CardExample />
       <FormExample />
+      <Table>
+        <TableCaption>A list of your recent invoices.</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="w-[100px]">Invoice</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Method</TableHead>
+            <TableHead className="text-right">Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell className="font-medium">INV001</TableCell>
+            <TableCell>Paid</TableCell>
+            <TableCell>Credit Card</TableCell>
+            <TableCell className="text-right">$250.00</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
     </ExampleWrapper>
   );
 }
@@ -121,14 +150,22 @@ function CardExample() {
         </CardHeader>
         <CardFooter>
           <AlertDialog>
-            <AlertDialogTrigger render={<Button />}>
-              <PlusIcon data-icon="inline-start" />
-              Show Dialog
+            <AlertDialogTrigger asChild>
+              <Button asChild>
+                <a href="">
+                  <HugeiconsIcon
+                    icon={PlusSignIcon}
+                    strokeWidth={2}
+                    data-icon="inline-start"
+                  />
+                  Show Dialog
+                </a>
+              </Button>
             </AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
                 <AlertDialogMedia>
-                  <BluetoothIcon />
+                  <HugeiconsIcon icon={BluetoothIcon} strokeWidth={2} />
                 </AlertDialogMedia>
                 <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -159,13 +196,6 @@ const frameworks = [
   "Astro",
 ] as const;
 
-const roleItems = [
-  { label: "Developer", value: "developer" },
-  { label: "Designer", value: "designer" },
-  { label: "Manager", value: "manager" },
-  { label: "Other", value: "other" },
-];
-
 function FormExample() {
   const [notifications, setNotifications] = React.useState({
     email: true,
@@ -182,28 +212,31 @@ function FormExample() {
           <CardDescription>Please fill in your details below</CardDescription>
           <CardAction>
             <DropdownMenu>
-              <DropdownMenuTrigger
-                render={<Button variant="ghost" size="icon" />}
-              >
-                <MoreVerticalIcon />
-                <span className="sr-only">More options</span>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <HugeiconsIcon
+                    icon={MoreVerticalCircle01Icon}
+                    strokeWidth={2}
+                  />
+                  <span className="sr-only">More options</span>
+                </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>File</DropdownMenuLabel>
                   <DropdownMenuItem>
-                    <FileIcon />
+                    <HugeiconsIcon icon={FileIcon} strokeWidth={2} />
                     New File
                     <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <FolderIcon />
+                    <HugeiconsIcon icon={FolderIcon} strokeWidth={2} />
                     New Folder
                     <DropdownMenuShortcut>⇧⌘N</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <FolderOpenIcon />
+                      <HugeiconsIcon icon={FolderOpenIcon} strokeWidth={2} />
                       Open Recent
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
@@ -211,26 +244,35 @@ function FormExample() {
                         <DropdownMenuGroup>
                           <DropdownMenuLabel>Recent Projects</DropdownMenuLabel>
                           <DropdownMenuItem>
-                            <FileCodeIcon />
+                            <HugeiconsIcon icon={CodeIcon} strokeWidth={2} />
                             Project Alpha
                           </DropdownMenuItem>
                           <DropdownMenuItem>
-                            <FileCodeIcon />
+                            <HugeiconsIcon icon={CodeIcon} strokeWidth={2} />
                             Project Beta
                           </DropdownMenuItem>
                           <DropdownMenuSub>
                             <DropdownMenuSubTrigger>
-                              <MoreHorizontalIcon />
+                              <HugeiconsIcon
+                                icon={MoreHorizontalCircle01Icon}
+                                strokeWidth={2}
+                              />
                               More Projects
                             </DropdownMenuSubTrigger>
                             <DropdownMenuPortal>
                               <DropdownMenuSubContent>
                                 <DropdownMenuItem>
-                                  <FileCodeIcon />
+                                  <HugeiconsIcon
+                                    icon={CodeIcon}
+                                    strokeWidth={2}
+                                  />
                                   Project Gamma
                                 </DropdownMenuItem>
                                 <DropdownMenuItem>
-                                  <FileCodeIcon />
+                                  <HugeiconsIcon
+                                    icon={CodeIcon}
+                                    strokeWidth={2}
+                                  />
                                   Project Delta
                                 </DropdownMenuItem>
                               </DropdownMenuSubContent>
@@ -240,7 +282,7 @@ function FormExample() {
                         <DropdownMenuSeparator />
                         <DropdownMenuGroup>
                           <DropdownMenuItem>
-                            <FolderSearchIcon />
+                            <HugeiconsIcon icon={SearchIcon} strokeWidth={2} />
                             Browse...
                           </DropdownMenuItem>
                         </DropdownMenuGroup>
@@ -249,12 +291,12 @@ function FormExample() {
                   </DropdownMenuSub>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
-                    <SaveIcon />
+                    <HugeiconsIcon icon={FloppyDiskIcon} strokeWidth={2} />
                     Save
                     <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <DownloadIcon />
+                    <HugeiconsIcon icon={DownloadIcon} strokeWidth={2} />
                     Export
                     <DropdownMenuShortcut>⇧⌘E</DropdownMenuShortcut>
                   </DropdownMenuItem>
@@ -271,7 +313,7 @@ function FormExample() {
                       })
                     }
                   >
-                    <EyeIcon />
+                    <HugeiconsIcon icon={EyeIcon} strokeWidth={2} />
                     Show Sidebar
                   </DropdownMenuCheckboxItem>
                   <DropdownMenuCheckboxItem
@@ -283,12 +325,12 @@ function FormExample() {
                       })
                     }
                   >
-                    <LayoutIcon />
+                    <HugeiconsIcon icon={LayoutIcon} strokeWidth={2} />
                     Show Status Bar
                   </DropdownMenuCheckboxItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <PaletteIcon />
+                      <HugeiconsIcon icon={PaintBoardIcon} strokeWidth={2} />
                       Theme
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
@@ -300,15 +342,18 @@ function FormExample() {
                             onValueChange={setTheme}
                           >
                             <DropdownMenuRadioItem value="light">
-                              <SunIcon />
+                              <HugeiconsIcon icon={SunIcon} strokeWidth={2} />
                               Light
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="dark">
-                              <MoonIcon />
+                              <HugeiconsIcon icon={MoonIcon} strokeWidth={2} />
                               Dark
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="system">
-                              <MonitorIcon />
+                              <HugeiconsIcon
+                                icon={ComputerIcon}
+                                strokeWidth={2}
+                              />
                               System
                             </DropdownMenuRadioItem>
                           </DropdownMenuRadioGroup>
@@ -321,17 +366,17 @@ function FormExample() {
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>Account</DropdownMenuLabel>
                   <DropdownMenuItem>
-                    <UserIcon />
+                    <HugeiconsIcon icon={UserIcon} strokeWidth={2} />
                     Profile
                     <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <CreditCardIcon />
+                    <HugeiconsIcon icon={CreditCardIcon} strokeWidth={2} />
                     Billing
                   </DropdownMenuItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <SettingsIcon />
+                      <HugeiconsIcon icon={SettingsIcon} strokeWidth={2} />
                       Settings
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
@@ -339,16 +384,25 @@ function FormExample() {
                         <DropdownMenuGroup>
                           <DropdownMenuLabel>Preferences</DropdownMenuLabel>
                           <DropdownMenuItem>
-                            <KeyboardIcon />
+                            <HugeiconsIcon
+                              icon={KeyboardIcon}
+                              strokeWidth={2}
+                            />
                             Keyboard Shortcuts
                           </DropdownMenuItem>
                           <DropdownMenuItem>
-                            <LanguagesIcon />
+                            <HugeiconsIcon
+                              icon={LanguageCircleIcon}
+                              strokeWidth={2}
+                            />
                             Language
                           </DropdownMenuItem>
                           <DropdownMenuSub>
                             <DropdownMenuSubTrigger>
-                              <BellIcon />
+                              <HugeiconsIcon
+                                icon={NotificationIcon}
+                                strokeWidth={2}
+                              />
                               Notifications
                             </DropdownMenuSubTrigger>
                             <DropdownMenuPortal>
@@ -366,7 +420,10 @@ function FormExample() {
                                       })
                                     }
                                   >
-                                    <BellIcon />
+                                    <HugeiconsIcon
+                                      icon={NotificationIcon}
+                                      strokeWidth={2}
+                                    />
                                     Push Notifications
                                   </DropdownMenuCheckboxItem>
                                   <DropdownMenuCheckboxItem
@@ -378,7 +435,10 @@ function FormExample() {
                                       })
                                     }
                                   >
-                                    <MailIcon />
+                                    <HugeiconsIcon
+                                      icon={MailIcon}
+                                      strokeWidth={2}
+                                    />
                                     Email Notifications
                                   </DropdownMenuCheckboxItem>
                                 </DropdownMenuGroup>
@@ -389,7 +449,7 @@ function FormExample() {
                         <DropdownMenuSeparator />
                         <DropdownMenuGroup>
                           <DropdownMenuItem>
-                            <ShieldIcon />
+                            <HugeiconsIcon icon={ShieldIcon} strokeWidth={2} />
                             Privacy & Security
                           </DropdownMenuItem>
                         </DropdownMenuGroup>
@@ -400,18 +460,18 @@ function FormExample() {
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <HelpCircleIcon />
+                    <HugeiconsIcon icon={HelpCircleIcon} strokeWidth={2} />
                     Help & Support
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <FileTextIcon />
+                    <HugeiconsIcon icon={File01Icon} strokeWidth={2} />
                     Documentation
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem variant="destructive">
-                    <LogOutIcon />
+                    <HugeiconsIcon icon={LogoutIcon} strokeWidth={2} />
                     Sign Out
                     <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
                   </DropdownMenuItem>
@@ -434,17 +494,16 @@ function FormExample() {
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="small-form-role">Role</FieldLabel>
-                  <Select items={roleItems} defaultValue={null}>
+                  <Select defaultValue="">
                     <SelectTrigger id="small-form-role">
-                      <SelectValue />
+                      <SelectValue placeholder="Select a role" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectGroup>
-                        {roleItems.map((item) => (
-                          <SelectItem key={item.value} value={item.value}>
-                            {item.label}
-                          </SelectItem>
-                        ))}
+                        <SelectItem value="developer">Developer</SelectItem>
+                        <SelectItem value="designer">Designer</SelectItem>
+                        <SelectItem value="manager">Manager</SelectItem>
+                        <SelectItem value="other">Other</SelectItem>
                       </SelectGroup>
                     </SelectContent>
                   </Select>

@@ -1,3 +1,7 @@
 import { ComponentExample } from "@/components/component-example";
 
-export const App = () => <ComponentExample />;
+export function App() {
+return <ComponentExample />;
+}
+
+export default App;
